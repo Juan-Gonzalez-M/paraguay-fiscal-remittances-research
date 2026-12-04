@@ -1,0 +1,210 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{style/pubnote}
+\usepackage{threeparttable}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{url}
+\def\UrlBreaks{\do\/}\def\UrlBigBreaks{}\Urlmuskip=0mu plus 1mu
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Family Remittances to Paraguay by Country of Origin: Measuring a Monthly Central Bank Series},
+  pdfauthor={Juan Manuel Gonzalez Masulli},
+  pdfsubject={Family remittances; measurement; Paraguay},
+  pdfkeywords={family remittances, country of origin, measurement, forecasting, Spain, Paraguay},
+  pdfcreator={LaTeX},
+  pdfproducer={pdfTeX}
+}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\input{numbers.tex}
+
+\renewcommand{\pubtitle}{Family Remittances to Paraguay by Country\\[0.3ex] of Origin: Measuring a Monthly\\ Central Bank Series}
+\renewcommand{\pubshorttitle}{Preliminary Research Brief. Family remittances to Paraguay by country of origin}
+\renewcommand{\pubauthor}{Juan Manuel Gonzalez Masulli}
+\renewcommand{\pubemail}{\href{mailto:96.g.juan@gmail.com}{96.g.juan@gmail.com}}
+\renewcommand{\pubaffiliation}{Asunción, Paraguay}
+\renewcommand{\pubdate}{Preliminary Research Brief, December 2026}
+\renewcommand{\pubjel}{F24, C82, C53}
+\renewcommand{\pubkeywords}{family remittances; country of origin; measurement; forecasting; Spain; Paraguay}
+\renewcommand{\pubdisclaimer}{Preliminary and exploratory research in progress. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay. The results are descriptive and are not an official statistic of any institution.}
+
+\begin{document}
+\pubabstract{Where do the family remittances recorded for Paraguay come from, and what does the published monthly series by origin actually record? This brief documents how the series is built and where it breaks, a first step before using it to study remittances and their links with household income or public finances. This preliminary research brief describes the monthly series of family remittances by country of origin that the Banco Central del Paraguay (BCP) publishes in its statistical annex. In every month the origins add up to the published total. Within the table, and with origin as the table records it, Spain is the main origin: it has the largest share in almost every month and accounts for about half of the recorded total, followed by the United States and Argentina. The level of the series nearly doubles in 2011, and the cause of that jump is not established. Spain's weight makes conditions there a natural candidate for forecasting. In a retrospective exercise on current revised values, and in this sample and with these variables, adding the Spanish unemployment rate and the dollar--euro exchange rate to a simple autoregression does not lower the root mean squared error of forecasts of remittances from Spain over the full sample of \NEvalAll{} months, with either an expanding or a rolling window. The composition of the series can thus be read directly from the table, but any analysis that spans 2011 should treat the jump as a possible break. All results are descriptive and carry no causal reading.}
+\makepubcover
+
+\section{Question and summary}
+
+Where do the family remittances recorded for Paraguay come from, and what does the published monthly series by origin actually record? This brief documents how the series is built and where it breaks, a first step before using it to study remittances and their links with household income or public finances.
+
+This research brief answers three measurement questions with the published series alone. First, the origins add up to the published total in every month, so shares can be computed directly from the table (Table~\ref{tab:data}). Second, within the table, Spain is the main recorded origin throughout: it leads in almost every month and accounts for about half of the recorded total, followed by the United States and Argentina (Table~\ref{tab:origins} and Figure~\ref{fig:remittances}). Third, the level of the series nearly doubles in 2011. The jump is large for Spain and the United States and small for Argentina, and its cause is not established (Table~\ref{tab:jump}).
+
+A forecast check follows. In this sample and with these variables, adding two indicators of conditions in Spain, the unemployment rate and the dollar--euro exchange rate, to a simple autoregression does not lower the root mean squared error (RMSE) of forecasts of remittances from Spain over the full sample of \NEvalAll{} months: the extended model has the higher RMSE with both an expanding window (\RmseExtExpAll{} against \RmseArExpAll{} log points) and a rolling one (\RmseExtRollAll{} against \RmseArRollAll). In 2020--2021 it has the lower RMSE with the expanding window (Section~\ref{sec:forecast}). This is reported as an absence of improvement over the full sample, not as a finding about what drives remittances.
+
+\section{Data and construction}\label{sec:data}
+
+The series is the monthly table of family remittances by country of origin in the statistical annex of the BCP's economic report. It records, in thousands of current US dollars, the inflow of foreign currency from family remittances for \NOrigins{} origins and their total, from \FirstMonth{} to \LastMonth. The origins are individual countries, such as Spain, the United States and Argentina, and residual groups by region. The publisher marks figures from 2012 on as preliminary. A single release is used, dated 13 August 2026, and no deflation or currency conversion is applied.
+
+The forecast check uses two further monthly series: the harmonised unemployment rate for Spain and the dollar--euro exchange rate, both in their current revised values. Data, sources and their terms are in the repository \citep{gonzalezmasulli2026repo}.
+
+From this table the brief builds its measures. For each month it checks that the published total equals the sum of the origins, computes the share of each origin in the total and records which origin has the largest share. Shares are summarised in two ways: the mean of the monthly shares, and the share in the cumulative flow over the whole period. Both are reported because the total grows over time, so the two weight months differently.
+
+Every result by origin, however, refers to the origin as the table records it. Its operational definition, that is, how a transfer is assigned to a country, which channels and remittance companies the table covers and how countries are reassigned retrospectively, was not checked against the publisher's methodological note. The statement that Spain is the main origin holds within the table, not under any other definition of origin.
+
+Shares also depend on how the publisher groups countries into origins. The publisher may reassign countries between residual groups retrospectively. Its methodological documentation on this point was not reviewed, so changes in composition over time may partly reflect regrouping rather than changes in where remittances come from.
+
+\begin{table}[t]
+\caption{Sample and reconciliation of the published total}
+\label{tab:data}
+\begin{threeparttable}
+\begin{tabular}{lr}
+\toprule
+ & Value \\
+\midrule
+First month & \FirstMonth \\
+Last month & \LastMonth \\
+Months & \NMonths \\
+Origins & \NOrigins \\
+Months in which the origins add up to the published total & \NReconciled \\
+Largest absolute residual (thousand USD) & \MaxResidual \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] Residual: published total minus the sum of the origins. The largest residual is a floating-point remainder, far below the rounding of the published figures.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Main result: within the table, Spain is the main recorded origin}\label{sec:main}
+
+The origins add up to the published total in all months (Table~\ref{tab:data}). This is a check of internal consistency, not a finding: it means that the composition can be read directly from the table, without a residual to allocate.
+
+Within the table, Spain is the main recorded origin. It has the largest share in almost every month, and its mean and cumulative shares are both about one half (Table~\ref{tab:origins}). The United States and Argentina follow, and Argentina leads in the few remaining months. Together, the three origins accounted for most of the total in 2008, the first year of the series. The weight of the United States has fallen over the period, while Spain and Argentina ended the period above their mean shares (Figure~\ref{fig:remittances}).
+
+\begin{table}[t]
+\caption{Composition of recorded remittances by origin}
+\label{tab:origins}
+\begin{threeparttable}
+\begin{tabular}{lrrrr}
+\toprule
+ & Mean & Cumulative & Share in & Months as \\
+Origin & share (\%) & share (\%) & \LastMonth{} (\%) & largest origin \\
+\midrule
+Spain & \SpainMean & \SpainCum & \SpainLast & \SpainLead \\
+United States & \USMean & \USCum & \USLast & \USLead \\
+Argentina & \ArgMean & \ArgCum & \ArgLast & \ArgLead \\
+Other origins & \OtherMean & \OtherCum & \OtherLast & \OtherLead \\
+\midrule
+All origins & & & & \NMonths \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] \FirstMonth{} to \LastMonth. Mean share: average of the monthly shares. Cumulative share: share in the total flow over the period. Other origins: the remaining \NOtherOrigins{} origins combined. The three main origins accounted for \TopThreeShareFirstYear\% of the 2008 total. Shares describe recorded values under the current grouping of origins, which may have been revised retrospectively.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics{figures/fig_remittances.pdf}
+\caption{Top: monthly family remittances recorded for Paraguay, in million current US dollars; the shaded bands are the second halves of 2010 and 2011, compared in Table~\ref{tab:jump}. Bottom: share of each origin in the monthly total.}
+\label{fig:remittances}
+\end{figure}
+
+The composition, however, says nothing about the level of the series, which jumps in 2011. Between July--December 2010 and July--December 2011, the mean monthly flow nearly doubles (Table~\ref{tab:jump}). Both periods come from the one release used, so the ratio says nothing about how earlier releases recorded those months. The rise is large for Spain and the United States and small for Argentina. Whether it reflects a change in the coverage or methods of the publisher or a real increase in remittances is not established here, and the brief draws no conclusion about its cause. Any analysis that spans 2011 should treat the jump as a possible break.
+
+\begin{table}[t]
+\caption{The 2011 level jump}
+\label{tab:jump}
+\begin{threeparttable}
+\begin{tabular}{lrrr}
+\toprule
+ & \multicolumn{2}{c}{Mean monthly flow (million USD)} & \\
+\cmidrule(lr){2-3}
+ & Jul--Dec 2010 & Jul--Dec 2011 & Ratio \\
+\midrule
+Total & \JumpTotalBefore & \JumpTotalAfter & \JumpTotalRatio \\
+Spain & \JumpSpainBefore & \JumpSpainAfter & \JumpSpainRatio \\
+United States & \JumpUSBefore & \JumpUSAfter & \JumpUSRatio \\
+Argentina & \JumpArgBefore & \JumpArgAfter & \JumpArgRatio \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] Ratio: mean monthly flow in July--December 2011 over that in July--December 2010, both from the release used. Descriptive; the cause of the jump is not established.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Forecast check}\label{sec:forecast}
+
+Spain's weight makes conditions there a natural candidate for forecasting remittances. The check asks whether, in this sample, two indicators of those conditions lower the error of a simple forecast of remittances from Spain.
+
+The target is the year-on-year growth of remittances from Spain, in log points. The benchmark is a first-order autoregression, AR(1), of that growth. The extended model adds the 12-month change in the Spanish unemployment rate and the year-on-year growth of the dollar--euro exchange rate, both lagged one month. Each month from \EvalFirst{} to \EvalLast, both models are re-estimated on the earlier months and forecast that month, with an expanding window that starts with \EvalTrainFirstN{} training months, up to \EvalTrainFirstEnd{}, and never uses fewer than 60, and, as a check, a rolling window of \RollMonths{} months. Zero growth and the last observed growth are reported as naive benchmarks.
+
+Over all evaluation months, adding the two indicators does not lower the root mean squared error (RMSE) of the autoregression with either window (Table~\ref{tab:forecast}, panel A): \RmseExtExpAll{} against \RmseArExpAll{} with the expanding window, and \RmseExtRollAll{} against \RmseArRollAll{} with the rolling one. The two models are close, and their ordering depends on the period: in 2020--2021 the extended model has the lower RMSE with the expanding window (\RmseExtExpCovid{} against \RmseArExpCovid) and the higher one with the rolling window. A paired moving-block bootstrap \citep{Kunsch1989} of the difference in squared loss gives a 95\% interval that includes zero (panel B). It resamples the losses already computed without re-estimating the models, so it is a descriptive sensitivity whose nominal coverage is not established.\footnote{The two models are nested, so the usual normal approximation for tests of equal predictive accuracy does not apply \citep{ClarkWest2007}; no such test is used.} The result is therefore limited: in this sample and with these variables, adding them does not lower the full-sample RMSE with either window. It does not show that the indicators are irrelevant, nor that the two models are equivalent. Both autoregressions beat the naive benchmarks over the whole evaluation period, and the forecasts of the two models stay close throughout (Figure~\ref{fig:forecast}).
+
+The exercise is retrospective. Forecasts are ordered by reference month: each one uses only months dated before the target month. The values, however, are the current revised ones of the release dated 13 August 2026 and of the Spanish indicators, and nothing checks when each value was first published, so it is not a forecast that could have been made in real time.
+
+\begin{table}[t]
+\caption{Forecasts of remittances from Spain}
+\label{tab:forecast}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\multicolumn{5}{l}{\emph{A. RMSE of one-month-ahead forecasts of year-on-year growth (log points)}} \\[2pt]
+ & \multicolumn{2}{c}{Expanding window} & \multicolumn{2}{c}{Rolling window} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & All months & 2020--2021 & All months & 2020--2021 \\
+\midrule
+AR(1) with unemployment and USD/EUR & \RmseExtExpAll & \RmseExtExpCovid & \RmseExtRollAll & \RmseExtRollCovid \\
+AR(1) & \RmseArExpAll & \RmseArExpCovid & \RmseArRollAll & \RmseArRollCovid \\
+Zero growth & \RmseZeroExpAll & \RmseZeroExpCovid & \RmseZeroRollAll & \RmseZeroRollCovid \\
+Last observed growth & \RmsePersExpAll & \RmsePersExpCovid & \RmsePersRollAll & \RmsePersRollCovid \\
+Months & \NEvalAll & \NEvalCovid & \NEvalAll & \NEvalCovid \\
+\midrule
+\multicolumn{5}{l}{\emph{B. Difference in squared loss, AR(1) with unemployment and USD/EUR minus AR(1)}} \\[2pt]
+Mean & \multicolumn{4}{r}{\LossMean} \\
+95\% bootstrap interval & \multicolumn{4}{r}{[\LossLo, \LossHi]} \\
+Months & \multicolumn{4}{r}{\LossN} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] Evaluation from \EvalFirst{} to \EvalLast; the same months for every model. Rolling window: \RollMonths{} months. Panel B: expanding window; a positive mean means that the extended model loses more; paired moving-block bootstrap with blocks of \BootBlock{} months and \BootReps{} replications. Current revised values, not real time.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics{figures/fig_forecast.pdf}
+\caption{Top: observed year-on-year growth of remittances from Spain and the one-month-ahead forecasts of the two models, expanding window. Bottom: running sum of the difference in squared loss between the extended model and the AR(1); a rising line means that the extended model is losing ground.}
+\label{fig:forecast}
+\end{figure}
+
+\section{What this does not show}\label{sec:limits}
+
+The first limit is that nothing here is causal. The shares describe where remittances come from as the table records it. The forecast check compares predictions in one sample; the absence of improvement over the full sample says nothing about what drives remittances from Spain.
+
+The measurement itself limits the reading further. The definition of origin in the table was not checked against the publisher's methodological note. Coverage may also break: the 2011 jump is unexplained, the grouping of origins may have been revised retrospectively, and the publisher marks figures from 2012 on as preliminary.
+
+Time and scope are the last limits. Only the current release of the remittance series and the current values of the Spanish indicators are used. How the history changes between releases is not measured, and the forecasts are not ones that could have been made at the time. The forecast check also covers only Spain. It was not repeated for the United States or Argentina, nor with a training sample that starts after the 2011 jump. Several of these limits point directly to the next steps.
+
+\section{Conclusion}
+
+What, then, does the published monthly series of family remittances by origin record? The series is internally consistent: its origins add up to the total in every month. Within the table, Spain is the main recorded origin, with about half of the total, and the series has a level jump in 2011 whose cause is not established. In this sample and with these variables, adding two indicators of conditions in Spain to a simple forecast of remittances from Spain gives a higher RMSE over the full sample of \NEvalAll{} months with both windows (\RmseExtExpAll{} against \RmseArExpAll{} with the expanding window and \RmseExtRollAll{} against \RmseArRollAll{} with the rolling one), although a lower one in 2020--2021 with the expanding window. Natural next steps are to check the definition of origin and establish the cause of the 2011 jump from the publisher's methodological documentation, to compare successive releases, and to extend the forecast check to other origins. The wider research programme also covers public finances, starting with revisions of reported budget execution between successive releases; that work is not part of this brief.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem[Clark and West(2007)]{ClarkWest2007} Clark, T.~E., and K.~D. West (2007). Approximately normal tests for equal predictive accuracy in nested models. \emph{Journal of Econometrics} 138(1), 291--311.
+\bibitem[Gonz\'alez Masulli(2026)]{gonzalezmasulli2026repo} Gonz\'alez Masulli, J.~M. (2026). Family remittances to Paraguay by country of origin: code and data. Software and data, version 1.1.1. \url{https://github.com/Juan-Gonzalez-M/paraguay-fiscal-remittances-research}.
+\bibitem[K\"unsch(1989)]{Kunsch1989} K\"unsch, H.~R. (1989). The jackknife and the bootstrap for general stationary observations. \emph{Annals of Statistics} 17(3), 1217--1241.
+\end{thebibliography}
+
+\end{document}

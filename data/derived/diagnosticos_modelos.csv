@@ -1,0 +1,5 @@
+"modelo","variante","estado","n","bandwidth","desde","hasta","rmse"
+"espana","base","estimado",208,12,"2009-02-01","2026-05-01",20.662663405263
+"espana","HAC_amplio","estimado",208,24,"2009-02-01","2026-05-01",20.662663405263
+"espana","sin_2020_2021","estimado",184,12,"2009-02-01","2026-05-01",19.5795221825786
+"espana","rezago_2","estimado",207,12,"2009-03-01","2026-05-01",20.7196744286945

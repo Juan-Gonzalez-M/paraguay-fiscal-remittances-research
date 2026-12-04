@@ -1,0 +1,240 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{style/beamerthemepub}
+\hypersetup{
+  pdftitle={Family Remittances to Paraguay by Country of Origin: Measuring a Monthly Central Bank Series},
+  pdfauthor={Juan Manuel Gonzalez Masulli},
+  pdfcreator={LaTeX},
+  pdfproducer={pdfTeX}
+}
+
+\input{../paper/numbers.tex}
+\newcommand{\fig}[1]{\includegraphics{../paper/figures/#1}}
+\newcommand{\src}[1]{\vfill{\scriptsize\color{pubmuted}\raggedright#1\par}}
+% Source line with a discreet button, bottom right, to an appendix section: \srcgo{target}{A1}{text}.
+\newcommand{\srcgo}[3]{\vfill{\scriptsize\color{pubmuted}\parbox[b]{0.9\linewidth}{\raggedright#3}\hfill\hyperlink{#1}{\beamergotobutton{#2}}\par}}
+% Return button on the first slide of each appendix section.
+\newcommand{\back}[1]{\vfill{\scriptsize\hfill\hyperlink{#1}{\beamerreturnbutton{Back}}\par}}
+
+\title{Family Remittances to Paraguay by Country of Origin}
+\subtitle{Measuring a Monthly Central Bank Series}
+\author{Juan Manuel Gonzalez Masulli}
+\renewcommand{\pubemail}{\href{mailto:96.g.juan@gmail.com}{96.g.juan@gmail.com}}
+\institute{Asunción, Paraguay}
+\date{Preliminary Research Brief, December 2026}
+\renewcommand{\pubshorttitle}{Preliminary Research Brief. Family remittances to Paraguay by country of origin}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\vfill
+{\scriptsize\color{pubmuted} Preliminary and exploratory. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.\par}
+\end{frame}
+
+\begin{frame}{Where do the family remittances recorded for Paraguay come from?}
+\begin{itemize}
+\item The Banco Central del Paraguay (BCP) publishes a monthly series of family remittances by country of origin, from \FirstMonth{} to \LastMonth.
+\item This brief documents how the series is built and where it breaks, a first step before using it.
+\item Three questions: do the origins add up to the total, which origin dominates, and is the series continuous?
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why it matters: the composition and the breaks of a series shape any later use of it}
+\begin{itemize}
+\item Shares by origin are only meaningful if the origins account for the published total.
+\item A comparison over time is only meaningful if the series has no unexplained breaks.
+\item If one origin dominates, conditions there are a natural candidate for forecasting the series.
+\end{itemize}
+\src{The brief checks that idea for Spain, and reports the answer whatever it is.}
+\end{frame}
+
+\begin{frame}[label=data]{We use one published release and read the composition directly from it}
+\begin{itemize}
+\item \NMonths{} months, \NOrigins{} origins and their total, in thousands of current US dollars.
+\item Each month: the total against the sum of the origins, the shares and the largest origin.
+\item The forecast check adds Spanish unemployment and the dollar--euro rate, in current revised values.
+\end{itemize}
+\srcgo{appA1}{A1}{Origin is as the table records it; its definition was not checked against the publisher's methodological note. Only published data. No deflation or currency conversion.}
+\end{frame}
+
+\begin{frame}{First, a consistency check: the origins add up to the published total in every month}
+\centering
+\footnotesize
+\begin{tabular}{lr}
+\toprule
+Months & \NMonths \\
+Months in which the origins add up to the total & \NReconciled \\
+Largest absolute residual (thousand USD) & \MaxResidual \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4cm}
+\raggedright
+This is not a finding: it means that the composition can be read directly from the table, without a residual to allocate.
+\end{frame}
+
+\begin{frame}[label=spain]{In the table, Spain is the main origin, with about half of the total}
+\centering
+\fig{slides_remittances.pdf}
+\vfill
+\scriptsize
+\begin{tabular}{lrrr}
+\toprule
+ & Mean share (\%) & Cumulative share (\%) & Months as largest origin \\
+\midrule
+Spain & \SpainMean & \SpainCum & \SpainLead{} of \NMonths \\
+United States & \USMean & \USCum & \USLead \\
+Argentina & \ArgMean & \ArgCum & \ArgLead \\
+\bottomrule
+\end{tabular}
+\vspace{-0.3cm}
+\srcgo{appA2}{A2}{}
+\end{frame}
+
+\begin{frame}{The level of the series nearly doubles in 2011, and the cause is not established}
+\centering
+\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Mean monthly flow (million USD) & Jul--Dec 2010 & Jul--Dec 2011 & Ratio \\
+\midrule
+Total & \JumpTotalBefore & \JumpTotalAfter & \JumpTotalRatio \\
+Spain & \JumpSpainBefore & \JumpSpainAfter & \JumpSpainRatio \\
+United States & \JumpUSBefore & \JumpUSAfter & \JumpUSRatio \\
+Argentina & \JumpArgBefore & \JumpArgAfter & \JumpArgRatio \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4cm}
+\small\raggedright
+Analyses that span 2011 should treat it as a possible break.
+\src{Both periods come from the one release used. The rise is large for Spain and the United States and small for Argentina. It may reflect a change in coverage or methods or a real increase; this brief does not say which.}
+\end{frame}
+
+\begin{frame}[label=forecast]{In this sample, Spanish unemployment and the dollar--euro rate do not lower the full-sample RMSE of forecasts of remittances from Spain}
+\centering
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+RMSE, year-on-year growth (log points) & Expanding window & Rolling window \\
+\midrule
+AR(1) with unemployment and USD/EUR & \RmseExtExpAll & \RmseExtRollAll \\
+AR(1) & \RmseArExpAll & \RmseArRollAll \\
+Zero growth & \RmseZeroExpAll & \RmseZeroRollAll \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3cm}
+\small\raggedright
+Over all \NEvalAll{} months the extended model has the higher RMSE with both windows. In 2020--2021 it does better with the expanding window.
+\srcgo{appA3}{A3}{Retrospective, ordered by reference month, on current revised values; not real time. This does not show that the indicators are irrelevant or that the models are equivalent.}
+\end{frame}
+
+\begin{frame}{What this does and does not show}
+\begin{itemize}
+\item No causal reading: the shares describe origin as the table records it, and the forecast check says nothing about what drives remittances from Spain.
+\item The grouping of origins may have been revised retrospectively, and the 2011 jump is unexplained.
+\item One release and current values: the forecasts could not have been made at the time, and the check covers only Spain.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The series is consistent and Spain is its main recorded origin; next, explain the 2011 jump}
+\begin{itemize}
+\item The origins add up to the total in every month; within the table, Spain is the main recorded origin.
+\item The level nearly doubles in 2011, for reasons not established here.
+\item In this sample, two indicators of conditions in Spain do not lower the full-sample RMSE of a simple forecast, with either window.
+\item Next: establish the cause of the 2011 jump, compare successive releases and extend the check to other origins.
+\end{itemize}
+\src{The wider programme also covers public finances; that work is not part of this brief. Data, sources and their terms are in the repository: \url{https://github.com/Juan-Gonzalez-M/paraguay-fiscal-remittances-research}.}
+\end{frame}
+
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\vfill
+{\usebeamerfont{title}\color{pubaccent}Thank you\par}
+\vfill
+\end{frame}
+
+\appendix
+\backupbegin
+\begin{frame}[plain,noframenumbering]
+\vfill
+{\usebeamerfont{title}\color{pubaccent}Appendix\par}\vskip0.25cm
+{\color{pubrule}\hrule height 0.6pt}
+\vfill
+\end{frame}
+
+\begin{frame}[label=appA1]{A1 · Shares are read from the table, with origin as the table records it}
+\small
+\begin{itemize}
+\item For each month, the published total is checked against the sum of the origins, the share of each origin is computed and the largest origin is recorded.
+\item Shares are summarised as the mean of the monthly shares and as the share in the cumulative flow; the total grows over time, so the two weight months differently.
+\item How a transfer is assigned to a country, which channels are covered and how countries are regrouped retrospectively was not checked against the publisher's methodological note.
+\item The publisher marks figures from 2012 on as preliminary. Only published data; no deflation or currency conversion.
+\end{itemize}
+\back{data}
+\end{frame}
+
+\begin{frame}[label=appA2]{A2 · Spain leads in almost every month; shares follow the current grouping of origins}
+\centering
+\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+ & Mean & Cumulative & Share in & Months as \\
+Origin & share (\%) & share (\%) & \LastMonth{} (\%) & largest origin \\
+\midrule
+Spain & \SpainMean & \SpainCum & \SpainLast & \SpainLead \\
+United States & \USMean & \USCum & \USLast & \USLead \\
+Argentina & \ArgMean & \ArgCum & \ArgLast & \ArgLead \\
+Other origins & \OtherMean & \OtherCum & \OtherLast & \OtherLead \\
+\midrule
+All origins & & & & \NMonths \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3cm}
+\raggedright
+{\scriptsize\color{pubmuted} \FirstMonth{} to \LastMonth. Other origins: the remaining \NOtherOrigins{} origins combined. The three main origins accounted for \TopThreeShareFirstYear\% of the 2008 total. Shares describe recorded values under the current grouping of origins, which may have been revised retrospectively.\par}
+\back{spain}
+\end{frame}
+
+\begin{frame}[label=appA3]{A3 · The extended model adds two lagged indicators to an AR(1); its ordering depends on the period}
+\small
+\begin{itemize}
+\item Target: year-on-year growth of remittances from Spain (log points). Benchmark: AR(1). Extended model: adds the 12-month change in Spanish unemployment and the year-on-year growth of the dollar--euro rate, both lagged one month.
+\item One-month-ahead forecasts, \EvalFirst{} to \EvalLast{} (\NEvalAll{} months): expanding window from \EvalTrainFirstN{} training months, never fewer than 60; rolling window of \RollMonths{} months.
+\end{itemize}
+\centering
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+RMSE, 2020--2021 only (log points) & Expanding window & Rolling window \\
+\midrule
+AR(1) with unemployment and USD/EUR & \RmseExtExpCovid & \RmseExtRollCovid \\
+AR(1) & \RmseArExpCovid & \RmseArRollCovid \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+\raggedright
+{\scriptsize\color{pubmuted} The bootstrap interval of the difference in squared loss (expanding window), [\LossLo, \LossHi], includes zero; it is a descriptive sensitivity whose nominal coverage is not established. Paired moving-block bootstrap of losses, without re-estimation.\par}
+\back{forecast}
+\end{frame}
+
+\begin{frame}{A3 · The two forecasts are close throughout the evaluation period}
+\centering
+\fig{slides_forecast.pdf}
+\vfill
+{\small\raggedright Bottom: running sum of the difference in squared loss, extended model minus AR(1), expanding window; a rising line means that the extended model is losing ground.\hfill{\scriptsize\hyperlink{forecast}{\beamerreturnbutton{Back}}}\par}
+\end{frame}
+\backupend
+
+\end{document}
