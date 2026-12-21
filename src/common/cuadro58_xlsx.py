@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read sheet CUADRO 58 of the BCP Anexo Estadistico xlsx (stdlib only) and compare it with the committed extract.
 The xlsx is NOT shipped (data/raw/ is gitignored). Usage:
-  python3 src/cuadro58_xlsx.py <Anexo.xlsx> [data/inputs/series_mensual_cuadro58.csv]
+  python3 src/common/cuadro58_xlsx.py <Anexo.xlsx> [data/raw/series_mensual_cuadro58.csv]
 Checks: SHA-256 of the xlsx, header cells (A10, P11, A257), 221 monthly rows (2008-01..2026-05), 15 columns,
 annual rows are publisher aggregates and are never treated as monthly observations. Prints max |diff| vs the extract."""
 import csv, hashlib, re, sys, zipfile
@@ -40,7 +40,7 @@ def monthly(cs):
             rows[f"{year:04d}-{MONTHS[v.lower()[:3]]:02d}-01"] = row
     return rows
 
-def main(xlsx, extract="data/inputs/series_mensual_cuadro58.csv"):
+def main(xlsx, extract="data/raw/series_mensual_cuadro58.csv"):
     h = hashlib.sha256(Path(xlsx).read_bytes()).hexdigest()
     assert h == SHA, ("xlsx SHA mismatch", h)
     cs = cells(xlsx)

@@ -1,8 +1,8 @@
 # Table 58 (BCP Anexo Estadistico) remittances: reconciliation, composition by origin, Spain retrospective forecast.
-# Ported from the author's earlier analysis of the same table. Reads only CSV in data/inputs/ (identified by SHA-256 in config/sources.csv); no DuckDB.
-# Usage (from repo root): Rscript src/analisis_remesas.R [--sin-fred]
-source('src/modelos.R')
-inp <- 'data/inputs'; out <- 'data/derived'
+# Ported from the author's earlier analysis of the same table. Reads only CSV in data/raw/ (identified by SHA-256 in config/sources.csv); no DuckDB.
+# Usage (from repo root): Rscript src/01-estimate/analisis_remesas.R [--sin-fred]
+source('src/01-estimate/modelos.R')
+inp <- 'data/raw'; out <- 'results/01-estimate'
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 save_csv <- function(d, name) write.csv(d, file.path(out, paste0(name, '.csv')), row.names = FALSE, na = '')
 raw <- read.csv(file.path(inp, 'series_mensual_cuadro58.csv'), stringsAsFactors = FALSE)
@@ -50,11 +50,11 @@ save_csv(do.call(rbind, lapply(split(sharelong, sharelong$origen), function(z) d
   meses_lider = sum(shares[, z$origen[1]] >= apply(shares, 1, max)), meses_totales = nrow(z),
   participacion_acumulada = sum(z$remesas_miles_usd) / sum(d$total)))), 'resumen_origenes')
 
-# Remittances from Spain (Table 58 only). No FRED data are written to data/derived/: the FRED levels and the predictors built from
-# them (du_es, g_eur) are computed below from the verified copies in data/inputs/ when this script runs, and are not redistributed.
+# Remittances from Spain (Table 58 only). No FRED data are written to results/01-estimate/: the FRED levels and the predictors built from
+# them (du_es, g_eur) are computed below from the verified copies in data/raw/ when this script runs, and are not redistributed.
 save_csv(d[, c('fecha', 'indice', 'europa_espana')], 'panel_espana')
 
-# Without the FRED series (not redistributed; src/download_fred.py), stop here: sections 1-2 are rebuilt, the forecast outputs are kept.
+# Without the FRED series (not redistributed; src/common/download_fred.py), stop here: sections 1-2 are rebuilt, the forecast outputs are kept.
 if ('--sin-fred' %in% commandArgs(trailingOnly = TRUE)) {
   cat('--sin-fred: FRED series not available; Spain forecast outputs (coeficientes_HAC, diagnosticos_modelos, muestras_modelos, pronosticos, evaluacion_pareada) not rebuilt\n')
   quit(save = 'no', status = 0)
@@ -101,4 +101,4 @@ metrics <- do.call(rbind, metrics); save_csv(metrics, 'evaluacion_pareada')
 mm <- metrics[metrics$ventana == 'expansiva' & metrics$episodio == 'todos', ]
 cat(sprintf('Espana expansiva n=%d RMSE completo=%.3f ar=%.3f persistencia=%.3f cero=%.3f\n', mm$n[1], mm$RMSE[mm$benchmark == 'completo'], mm$RMSE[mm$benchmark == 'ar'],
   mm$RMSE[mm$benchmark == 'persistencia'], mm$RMSE[mm$benchmark == 'sin_crecimiento']))
-cat('Retrospective exercise on current-vintage data; not real-time, not causal. The RMSE difference is descriptive: no inference of superiority or equivalence (see results/tables/incertidumbre_perdida_espana.csv).\n')
+cat('Retrospective exercise on current-vintage data; not real-time, not causal. The RMSE difference is descriptive: no inference of superiority or equivalence (see results/03-loss-uncertainty/incertidumbre_perdida_espana.csv).\n')

@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """2011 level jump of Table 58 remittances (descriptive; cause not established).
-Ported from the author's earlier analysis (2011 break, section 1). Stdlib only; reads data/inputs/series_mensual_cuadro58.csv.
-Writes data/derived/descripcion_salto_2011.csv. Usage: python3 src/salto_2011.py"""
+Ported from the author's earlier analysis (2011 break, section 1). Stdlib only; reads data/raw/series_mensual_cuadro58.csv.
+Writes results/02-break-2011/descripcion_salto_2011.csv. Usage: python3 src/02-break-2011/salto_2011.py"""
 import csv, math, statistics
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 P = "remesas_cuadro_58_"
 ORIG = {"total": P + "total_otros", "espana": P + "europa_espana", "ee_uu": P + "america_del_norte_ee_uu", "argentina": P + "america_latina_argentina"}
 
 def load():
     s = {}
-    for r in csv.DictReader(open(ROOT / "data/inputs/series_mensual_cuadro58.csv", newline="", encoding="utf-8")):
+    for r in csv.DictReader(open(ROOT / "data/raw/series_mensual_cuadro58.csv", newline="", encoding="utf-8")):
         s.setdefault(r["serie"], {})[r["fecha"][:7]] = float(r["valor"])
     return s
 
@@ -18,7 +18,7 @@ def mean_window(x, a, b):
     return statistics.fmean(v for k, v in x.items() if a <= k <= b)
 
 def main():
-    s = load(); out = ROOT / "data/derived"; out.mkdir(parents=True, exist_ok=True)
+    s = load(); out = ROOT / "results/02-break-2011"; out.mkdir(parents=True, exist_ok=True)
     rows = []
     for name, serie in ORIG.items():
         x = {k: v / 1000 for k, v in s[serie].items()}  # millions of USD per month

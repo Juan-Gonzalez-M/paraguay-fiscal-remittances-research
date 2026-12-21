@@ -1,0 +1,29 @@
+{
+  "code_dirty": false,
+  "code_sha256": "8b8ee302191fc409caa6991c5d160eea3be3271d3214a671df17eef65fd56283",
+  "command": "Rscript src/01-estimate/analisis_remesas.R",
+  "commit": "142e2e8d1fd601eb944e3bad1b62ea079b1c239e",
+  "config_sha256": "3e8a44a418c757cec19a8b2241be26a069d36781fa90eb49f7001727b5bdcc85",
+  "inputs": {
+    "data/raw/FRED_DEXUSEU_M_avg.csv": "da61ef24d94a325a504aa599f8ba8e21d749e5ded003c159391d08660329c6fb",
+    "data/raw/FRED_LRHUTTTTESM156S.csv": "022af794e52b1c642d9e2c238884a243114bcf2caf477ec0afb1329d3200c369",
+    "data/raw/series_mensual_cuadro58.csv": "4d62fecfef597122709ac2ec2197f4cbeefbb515241574e023a0734e61e460dc"
+  },
+  "module": "01-estimate",
+  "outputs": {
+    "results/01-estimate/coeficientes_HAC.csv": "9a5eb18c05dbdb1f6d595c8ec6714b0d1a0d868c323f1e1c5ec140bd078de50d",
+    "results/01-estimate/concentracion.csv": "55899dacb732de24950a601e9f157845180547224d7dba17a6458456b0967d41",
+    "results/01-estimate/conciliacion_mensual.csv": "6dcd1d844efcd430ab482dc1580a7eba4dec74fada00d5209caefabeb529ef4f",
+    "results/01-estimate/diagnosticos_modelos.csv": "2346681c6d3d851ce10997673c2904c95876d15b7c0e14bf33d3a7ac50597965",
+    "results/01-estimate/evaluacion_pareada.csv": "9bd2e82baa2948cbd44847dae79876d7829c00abdb3063d2c5773953a4bd32c3",
+    "results/01-estimate/muestras_modelos.csv": "43bee57034c6c3905d78c11422a9fa95910b965bb634d42418b0208e2769afe1",
+    "results/01-estimate/panel_espana.csv": "619db48fc0e7677b3cf014d767e10e876a9cab387c846ad239e12f52284045bd",
+    "results/01-estimate/participaciones_y_crecimientos.csv": "b63f96c1882bf3ca8b87b76d90485e4d38625d20a30177ca8a45e1fa9ad371c9",
+    "results/01-estimate/pesos_fijos.csv": "242e42a19389aaa469bc5efd5fcc639ca27bfb739c6b6a94175f50c0d4f05e41",
+    "results/01-estimate/pronosticos.csv": "3ab8aaf4b9ff4d23d4d6c15f998bef26a9252fa2b7dec48cedd709c190be7d88",
+    "results/01-estimate/resumen_origenes.csv": "ade650b4c2c6d46ed6fb43b81b63e114ae3eeb7dafc340eac695ef14868a3930",
+    "results/01-estimate/unidades_publicadas_vs_analiticas.csv": "c0b3e4ae44314b683b8940dc2649156224e7c9c318f629ef425ecb0850987495"
+  },
+  "sealed_at": "2026-12-12T09:58:06-03:00",
+  "upstream_manifests": {}
+}

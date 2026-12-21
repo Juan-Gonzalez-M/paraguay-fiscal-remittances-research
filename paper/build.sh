@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the research brief and the slides from the published CSVs (data/derived/, results/tables/).
+# Build the research brief and the slides from the published CSVs (results/<module>/).
 # Usage (from anywhere):  paper/build.sh
 #   make_numbers.py writes paper/numbers.tex; make_figures.py draws paper/figures/. Nothing is estimated here.
 #   Compilation logs go to $LOGDIR (default: a fresh temporary directory); auxiliary files are removed.

@@ -1,0 +1,16 @@
+{
+  "code_dirty": false,
+  "code_sha256": "854f4eea214195b51ba50103311026a368089f55d7ccc88e54ca30633ccd4966",
+  "command": "python3 src/02-break-2011/salto_2011.py",
+  "commit": "142e2e8d1fd601eb944e3bad1b62ea079b1c239e",
+  "config_sha256": "3e8a44a418c757cec19a8b2241be26a069d36781fa90eb49f7001727b5bdcc85",
+  "inputs": {
+    "data/raw/series_mensual_cuadro58.csv": "4d62fecfef597122709ac2ec2197f4cbeefbb515241574e023a0734e61e460dc"
+  },
+  "module": "02-break-2011",
+  "outputs": {
+    "results/02-break-2011/descripcion_salto_2011.csv": "221d3b0a2171e9724cfa559b4466d964887d284c58cfb182dbf155f20d09ba7e"
+  },
+  "sealed_at": "2026-12-12T09:58:06-03:00",
+  "upstream_manifests": {}
+}

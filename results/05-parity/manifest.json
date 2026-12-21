@@ -1,0 +1,18 @@
+{
+  "code_dirty": false,
+  "code_sha256": "6acd3103869a02f837dfab67ef44bad3c67fa2500cf34a545c1de1d86de603aa",
+  "command": "python3 src/05-parity/paridad_referencia.py",
+  "commit": "142e2e8d1fd601eb944e3bad1b62ea079b1c239e",
+  "config_sha256": "3e8a44a418c757cec19a8b2241be26a069d36781fa90eb49f7001727b5bdcc85",
+  "inputs": {
+    "data/raw/FRED_DEXUSEU_M_avg.csv": "da61ef24d94a325a504aa599f8ba8e21d749e5ded003c159391d08660329c6fb",
+    "data/raw/FRED_LRHUTTTTESM156S.csv": "022af794e52b1c642d9e2c238884a243114bcf2caf477ec0afb1329d3200c369",
+    "data/raw/series_mensual_cuadro58.csv": "4d62fecfef597122709ac2ec2197f4cbeefbb515241574e023a0734e61e460dc"
+  },
+  "module": "05-parity",
+  "outputs": {
+    "results/05-parity/paridad_referencia.csv": "190d56dd815422cf68871c099f9264f4912496744d9f8deaeda8c2ba5991814f"
+  },
+  "sealed_at": "2026-12-12T09:58:06-03:00",
+  "upstream_manifests": {}
+}

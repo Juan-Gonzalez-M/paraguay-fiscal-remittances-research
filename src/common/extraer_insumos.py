@@ -2,7 +2,7 @@
 """One-time extraction of the in-scope subset from the reference extract series_mensual.csv of the author's earlier analysis.
 Keeps only rows whose `serie` starts with `remesas_cuadro_58_` (3,315 rows). Rows are copied byte-for-byte
 (same header, same column order, same order); no value, label, unit or date is modified.
-Usage: python3 src/extraer_insumos.py <path/to/series_mensual.csv> <dest.csv>"""
+Usage: python3 src/common/extraer_insumos.py <path/to/series_mensual.csv> <dest.csv>"""
 import hashlib, sys
 src, dest = sys.argv[1], sys.argv[2]
 with open(src, newline="", encoding="utf-8") as f:

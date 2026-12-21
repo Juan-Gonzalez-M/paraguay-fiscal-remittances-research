@@ -3,8 +3,8 @@
 
 Usage: python3 paper/make_numbers.py
 Every reported number in paper/note.tex and slides/slides.tex is a macro defined here (table bodies included).
-Inputs: data/derived/conciliacion_mensual.csv, resumen_origenes.csv, pesos_fijos.csv, descripcion_salto_2011.csv,
-evaluacion_pareada.csv and results/tables/incertidumbre_perdida_espana.csv.
+Inputs: results/01-estimate/conciliacion_mensual.csv, resumen_origenes.csv, pesos_fijos.csv, descripcion_salto_2011.csv,
+evaluacion_pareada.csv and results/03-loss-uncertainty/incertidumbre_perdida_espana.csv.
 Nothing is estimated here: the script looks values up, counts rows and rounds. It fails if a looked-up row is
 missing or not unique, or if a published value contradicts a statement the research brief makes in words.
 Standard library only.
@@ -15,8 +15,8 @@ from pathlib import Path
 
 here = Path(__file__).resolve().parent
 ROOT = here.parent
-DER = ROOT / "data" / "derived"
-TAB = ROOT / "results" / "tables"
+DER = ROOT / "results" / "01-estimate"
+TAB = ROOT / "results" / "03-loss-uncertainty"
 out = []
 
 
@@ -55,7 +55,7 @@ def month_name(s):
     return dt.date.fromisoformat(s[:10]).strftime("%B %Y")
 
 
-# ---------------------------------------------------------------- reconciliation (src/analisis_remesas.R, section 1)
+# ---------------------------------------------------------------- reconciliation (src/01-estimate/analisis_remesas.R, section 1)
 rec = rows(DER / "conciliacion_mensual.csv")
 need(all(r["unidad"] == "miles_USD" for r in rec), "values are in thousand US dollars")
 fechas = sorted(r["fecha"] for r in rec)
@@ -106,8 +106,8 @@ need(float(us["participacion_final"]) < float(us["participacion_media"]) < us08,
 need(all(float(r["participacion_final"]) > float(r["participacion_media"]) for r in (es, ar)),
      "Spain and Argentina ended the period above their mean shares")
 
-# ---------------------------------------------------------------- 2011 level jump (src/salto_2011.py)
-sj = rows(DER / "descripcion_salto_2011.csv")
+# ---------------------------------------------------------------- 2011 level jump (src/02-break-2011/salto_2011.py)
+sj = rows(ROOT / "results" / "02-break-2011" / "descripcion_salto_2011.csv")
 for k, s in (("Total", "total"), ("Spain", "espana"), ("US", "ee_uu"), ("Arg", "argentina")):
     r = one(sj, serie=s)
     mac("Jump" + k + "Before", num(r["media_mensual_2010-07_2010-12"]))

@@ -1,0 +1,6 @@
+module,command,inputs,depends_on,outputs
+01-estimate,Rscript src/01-estimate/analisis_remesas.R,data/raw/series_mensual_cuadro58.csv;data/raw/FRED_LRHUTTTTESM156S.csv;data/raw/FRED_DEXUSEU_M_avg.csv,,results/01-estimate/coeficientes_HAC.csv;results/01-estimate/concentracion.csv;results/01-estimate/conciliacion_mensual.csv;results/01-estimate/diagnosticos_modelos.csv;results/01-estimate/evaluacion_pareada.csv;results/01-estimate/muestras_modelos.csv;results/01-estimate/panel_espana.csv;results/01-estimate/participaciones_y_crecimientos.csv;results/01-estimate/pesos_fijos.csv;results/01-estimate/pronosticos.csv;results/01-estimate/resumen_origenes.csv;results/01-estimate/unidades_publicadas_vs_analiticas.csv
+02-break-2011,python3 src/02-break-2011/salto_2011.py,data/raw/series_mensual_cuadro58.csv,,results/02-break-2011/descripcion_salto_2011.csv
+03-loss-uncertainty,python3 src/03-loss-uncertainty/incertidumbre_perdida.py,,01-estimate,results/03-loss-uncertainty/incertidumbre_perdida_espana.csv
+04-figure,Rscript src/04-figure/figura_remesas.R,,01-estimate,results/04-figure/remittances_total_and_origin_shares.png
+05-parity,python3 src/05-parity/paridad_referencia.py,data/raw/series_mensual_cuadro58.csv;data/raw/FRED_LRHUTTTTESM156S.csv;data/raw/FRED_DEXUSEU_M_avg.csv,,results/05-parity/paridad_referencia.csv

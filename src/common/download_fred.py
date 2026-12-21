@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Fetch or verify the two FRED series used by the Spain retrospective forecast (not redistributed).
 
-  LRHUTTTTESM156S  Harmonised unemployment rate, Spain, monthly (OECD via FRED)  -> data/inputs/FRED_LRHUTTTTESM156S.csv
-  DEXUSEU          US dollars per euro, monthly average of the daily series     -> data/inputs/FRED_DEXUSEU_M_avg.csv
+  LRHUTTTTESM156S  Harmonised unemployment rate, Spain, monthly (OECD via FRED)  -> data/raw/FRED_LRHUTTTTESM156S.csv
+  DEXUSEU          US dollars per euro, monthly average of the daily series     -> data/raw/FRED_DEXUSEU_M_avg.csv
 
 Both files are gitignored and must match the SHA-256 recorded in config/sources.csv (the copies used for the
 published results). A copy you already have is accepted if it has the same SHA-256: place it at that path and run
@@ -11,11 +11,11 @@ SHA-256: the script then says so and stores nothing (it never substitutes a diff
 are not redistributed, so a new download can be compared with them only by someone who has the recorded copy
 (--compare).
 
-  python3 src/download_fred.py --verify            only check the files already present (no network access)
-  python3 src/download_fred.py                     download what is missing or different, then verify
-  python3 src/download_fred.py --compare SERIES FILE
+  python3 src/common/download_fred.py --verify            only check the files already present (no network access)
+  python3 src/common/download_fred.py                     download what is missing or different, then verify
+  python3 src/common/download_fred.py --compare SERIES FILE
         compare another copy of SERIES (LRHUTTTTESM156S or DEXUSEU; FRED/ALFRED CSV or FRED API JSON) with the
-        recorded copy in data/inputs/ (which must be present with the recorded SHA-256), through the predictor the
+        recorded copy in data/raw/ (which must be present with the recorded SHA-256), through the predictor the
         forecast uses (du_es, the 12-month change in unemployment, or g_eur, the year-on-year log growth of USD/EUR),
         in the months of the remittance panel where it is defined; tolerance 1e-10; no network access, nothing is
         stored. No file of the repository contains the FRED levels or these predictors.
@@ -33,31 +33,31 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "config" / "sources.csv"
-PANEL = ROOT / "data" / "derived" / "panel_espana.csv"
+PANEL = ROOT / "results" / "01-estimate" / "panel_espana.csv"
 TOL = 1e-10
-# series id -> (local file, download URL, predictor built from it by src/analisis_remesas.R)
+# series id -> (local file, download URL, predictor built from it by src/01-estimate/analisis_remesas.R)
 SERIES = {
-    "LRHUTTTTESM156S": ("data/inputs/FRED_LRHUTTTTESM156S.csv",
+    "LRHUTTTTESM156S": ("data/raw/FRED_LRHUTTTTESM156S.csv",
                         "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTESM156S", "du_es"),
-    "DEXUSEU": ("data/inputs/FRED_DEXUSEU_M_avg.csv",
+    "DEXUSEU": ("data/raw/FRED_DEXUSEU_M_avg.csv",
                 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&fq=Monthly&fam=avg", "g_eur"),
 }
 
 WITHOUT_FRED = """\
 What depends on FRED: the two series enter only the Spain retrospective forecast (lagged 12-month change in
-Spanish unemployment and lagged growth of USD/EUR, computed in memory when src/analisis_remesas.R runs; neither the
-FRED levels nor these predictors are shipped). They determine data/derived/coeficientes_HAC.csv,
+Spanish unemployment and lagged growth of USD/EUR, computed in memory when src/01-estimate/analisis_remesas.R runs; neither the
+FRED levels nor these predictors are shipped). They determine results/01-estimate/coeficientes_HAC.csv,
 diagnosticos_modelos.csv, muestras_modelos.csv, pronosticos.csv and evaluacion_pareada.csv;
-results/tables/incertidumbre_perdida_espana.csv is computed from pronosticos.csv.
+results/03-loss-uncertainty/incertidumbre_perdida_espana.csv is computed from pronosticos.csv.
 Nothing else reads FRED: the reconciliation, the composition by origin, the 2011 level jump and the figure
 come only from the BCP extract. Without the recorded copies, run_all.sh rebuilds and
 checks everything else, keeps the shipped forecast outputs and ends with a partial-verification status."""
 
 ALFRED = """A dated vintage can be taken from ALFRED (archival FRED). The retrieval date of the recorded copies was not
 recorded; the monthly USD/EUR file ends with an empty 2026-09 row, which suggests a download in September 2026
-(not verified). With the recorded copy in data/inputs/, `python3 src/download_fred.py --compare SERIES FILE` tells
+(not verified). With the recorded copy in data/raw/, `python3 src/common/download_fred.py --compare SERIES FILE` tells
 whether a candidate copy gives the same predictors; the rebuild itself still requires the recorded copies (same
 SHA-256)."""
 
@@ -91,7 +91,7 @@ def leer_serie(body):
 
 
 def transformar(f, col):
-    """The predictor built by src/analisis_remesas.R from the monthly levels: 12-month difference (du_es) or
+    """The predictor built by src/01-estimate/analisis_remesas.R from the monthly levels: 12-month difference (du_es) or
     100 x 12-month log difference (g_eur)."""
     out = {}
     for m, v in f.items():
@@ -107,14 +107,14 @@ def transformar(f, col):
 
 
 def meses_panel():
-    """Months of the remittance panel (data/derived/panel_espana.csv), where the predictors enter the forecast."""
+    """Months of the remittance panel (results/01-estimate/panel_espana.csv), where the predictors enter the forecast."""
     with PANEL.open(newline="", encoding="utf-8") as fh:
         return [r["fecha"] for r in csv.DictReader(fh)]
 
 
 def comparar(body, serie):
     """(months compared, max |diff|, mismatches) of the predictor built from `body` against the one built from the
-    recorded copy in data/inputs/ (verified by SHA-256), in the panel months where the recorded predictor is defined."""
+    recorded copy in data/raw/ (verified by SHA-256), in the panel months where the recorded predictor is defined."""
     rel, _, col, want = expected()[serie]
     rec = (ROOT / rel).read_bytes()
     if sha(rec) != want:
@@ -149,7 +149,7 @@ def informe_comparacion(body, serie, origen):
 def main():
     if sys.argv[1:2] == ["--compare"]:
         if len(sys.argv) != 4 or sys.argv[2] not in SERIES:
-            sys.exit("usage: python3 src/download_fred.py --compare {%s} FILE" % ",".join(SERIES))
+            sys.exit("usage: python3 src/common/download_fred.py --compare {%s} FILE" % ",".join(SERIES))
         rel = SERIES[sys.argv[2]][0]
         if not (ROOT / rel).is_file():
             sys.exit("--compare needs the recorded copy %s (SHA-256 in config/sources.csv): the FRED values used are not "
@@ -190,7 +190,7 @@ def main():
         print("ok (downloaded)", rel)
     if bad:
         print("\nMissing or different FRED series: %s." % ", ".join(bad), file=sys.stderr)
-        print("Download with `python3 src/download_fred.py`, or place a copy with the SHA-256 recorded in "
+        print("Download with `python3 src/common/download_fred.py`, or place a copy with the SHA-256 recorded in "
               "config/sources.csv at that path." if not mismatch else
               "Place a copy of the recorded vintage (same SHA-256, config/sources.csv) at that path.",
               file=sys.stderr)

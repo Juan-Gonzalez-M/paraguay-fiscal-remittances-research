@@ -1,0 +1,16 @@
+{
+  "code_dirty": false,
+  "code_sha256": "511c183927308a8f11d918c3e0a56104837c69ac250b839ab0fbea7c95cd3242",
+  "command": "python3 src/03-loss-uncertainty/incertidumbre_perdida.py",
+  "commit": "142e2e8d1fd601eb944e3bad1b62ea079b1c239e",
+  "config_sha256": "3e8a44a418c757cec19a8b2241be26a069d36781fa90eb49f7001727b5bdcc85",
+  "inputs": {},
+  "module": "03-loss-uncertainty",
+  "outputs": {
+    "results/03-loss-uncertainty/incertidumbre_perdida_espana.csv": "9c55576ee089105158975da9bc575d53e92a374f66bb4a7c2140b4a8f62d269d"
+  },
+  "sealed_at": "2026-12-12T09:58:06-03:00",
+  "upstream_manifests": {
+    "01-estimate": "2baa8000f906b16b12a95d052f9576bc4e86c8030dba82823688d24aa7fd9898"
+  }
+}

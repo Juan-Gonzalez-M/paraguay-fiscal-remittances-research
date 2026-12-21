@@ -1,0 +1,16 @@
+{
+  "code_dirty": false,
+  "code_sha256": "b814eab0198108b81daf136c882bcd6a4366a5978f1a485838a6cfb96d6ca09c",
+  "command": "Rscript src/04-figure/figura_remesas.R",
+  "commit": "ce9c3fe567047f9f8b4d2e30c83bbffaac540f3d",
+  "config_sha256": "3e8a44a418c757cec19a8b2241be26a069d36781fa90eb49f7001727b5bdcc85",
+  "inputs": {},
+  "module": "04-figure",
+  "outputs": {
+    "results/04-figure/remittances_total_and_origin_shares.png": "ebaa1140a0bee5a6065dd973ac5c324f6570d29ee5f7c85e371b1c47f4d64088"
+  },
+  "sealed_at": "2026-12-20T23:56:00-03:00",
+  "upstream_manifests": {
+    "01-estimate": "2baa8000f906b16b12a95d052f9576bc4e86c8030dba82823688d24aa7fd9898"
+  }
+}

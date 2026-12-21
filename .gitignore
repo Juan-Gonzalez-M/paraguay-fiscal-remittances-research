@@ -1,7 +1,10 @@
-data/raw/
+# Inputs that are not redistributed (fetched or placed locally; their SHA-256 is in config/sources.csv)
+data/raw/*.xlsx
+data/raw/FRED_*.csv
+data/restricted/
 results/logs/
+_scratch/
 __pycache__/
 *.pyc
 .DS_Store
 Rplots.pdf
-data/inputs/FRED_*.csv

@@ -2,8 +2,8 @@
 """Draw paper/figures/*.pdf from the published CSVs of this repository.
 
 Usage: python3 paper/make_figures.py
-Inputs: data/derived/conciliacion_mensual.csv, data/derived/participaciones_y_crecimientos.csv and
-data/derived/pronosticos.csv. Nothing is estimated here: the figures plot published rows (the cumulative loss
+Inputs: results/01-estimate/conciliacion_mensual.csv, results/01-estimate/participaciones_y_crecimientos.csv and
+results/01-estimate/pronosticos.csv. Nothing is estimated here: the figures plot published rows (the cumulative loss
 difference is a running sum of published forecast errors). Needs matplotlib; standard library otherwise.
 """
 import csv
@@ -20,7 +20,7 @@ from matplotlib import dates as mdates, font_manager, ticker  # noqa: E402
 
 here = Path(__file__).resolve().parent
 ROOT = here.parent
-DER = ROOT / "data" / "derived"
+DER = ROOT / "results" / "01-estimate"
 F = here / "figures"
 F.mkdir(exist_ok=True)
 

@@ -2,6 +2,25 @@
 
 All numbers cited in `README.md` are copied from the output files named next to them. The status of the repository remains **preliminary**.
 
+## v1.1.4 (2026-12-20)
+
+Layout, packaging and documentation only. No estimate, result or number changed, and the PDFs were not rebuilt: the Research Brief still cites version 1.1.1 of this repository in its references.
+
+- One folder per module in `src/` and `results/` (`01-estimate`, `02-break-2011`, `03-loss-uncertainty`, `04-figure`, `05-parity`), listed in `config/modules.csv`; inputs moved from `data/inputs/` to `data/raw/`; scripts changed only in the paths they read and write.
+- Each module's outputs carry a `manifest.json` written by `src/common/seal.py`; `sh run_all.sh --check` also runs `python3 src/common/seal.py --check`.
+- The optional annex xlsx is read from `$FISCAL_DATA_DIR` (default outside the repository) first, and from `data/raw/` if it is not there.
+- README sections follow the common order (Main finding, What it does, Reproduce, Data, Repository structure); the one-line note on AI tools is replaced by a closing "Use of AI tools" section.
+- `paper/style/` and `slides/style/` updated to style 1.1 with a `VERSION` file; the PDFs were built with the previous style and are unchanged.
+- The figure was redrawn by `src/04-figure/figura_remesas.R` in its new folder; it differs from the previous file only by anti-aliasing (2,454 pixels, at most one grey level). The README says to run the code in a UTF-8 locale, since in the C locale R writes the accented letters of the source note as byte codes.
+- README: the rebuild check excludes the module manifests, which always record the commit and date of the run, and names `results/<module>/` instead of the old folders.
+- README: the `commit` field of the manifests names a development commit that is not in the public history; the package is identified by its hashes.
+- `run_all.sh`: when the parity table is not regenerated, its shipped manifest is kept instead of being sealed again with the current inputs.
+- README and `docs/SPEC.md`: the rolling window is of at most 84 months; the first 13 forecasts (2015-01 to 2016-01) use the 71 to 83 months available, as the code always did. The brief and slides, not rebuilt, still say "84-month rolling window". The README says that the tolerance of the optional xlsx check was set after the first comparison, as `config/parity_tolerances.md` already did.
+- README: the requirements say that the brief rebuild, which `run_all.sh` runs when `latexmk` is available, needs matplotlib and LaTeX. `DATA_SOURCES.md` and `docs/SPEC.md`: headers name the version they were updated in, only `data/raw/*.xlsx` is described as gitignored, and `$FISCAL_DATA_DIR` is named as the preferred place for the xlsx.
+- README and `run_all.sh` header: with `--check`, a FRED copy that is present but differs from the recorded one ends with exit status 1, not 2, because `seal.py --check` reports the modules that read it as superseded. Behaviour unchanged.
+- README and `docs/SPEC.md`: only Spanish unemployment is described as seasonally adjusted; README: only the manifests of modules sealed again change after a rebuild; `DATA_SOURCES.md`: the parity script also takes the reference extract as an argument.
+- `CITATION.cff`: version 1.1.4.
+
 ## v1.1.3 (2026-12-04)
 
 Wording only: the opening of the summary and of the first slide says more directly what the brief documents. No figures, tables or results change.

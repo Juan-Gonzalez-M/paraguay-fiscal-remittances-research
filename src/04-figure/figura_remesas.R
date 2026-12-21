@@ -1,9 +1,9 @@
 # Figure: monthly family remittances (Table 58 total) and origin shares. Base R only (png device).
-# Reads data/derived/conciliacion_mensual.csv and data/derived/participaciones_y_crecimientos.csv; writes results/figures/remittances_total_and_origin_shares.png.
-# Usage (from repo root): Rscript src/figura_remesas.R
-out <- 'results/figures'; dir.create(out, recursive = TRUE, showWarnings = FALSE)
-rec <- read.csv('data/derived/conciliacion_mensual.csv', stringsAsFactors = FALSE)
-sh <- read.csv('data/derived/participaciones_y_crecimientos.csv', stringsAsFactors = FALSE)
+# Reads results/01-estimate/conciliacion_mensual.csv and results/01-estimate/participaciones_y_crecimientos.csv; writes results/04-figure/remittances_total_and_origin_shares.png.
+# Usage (from repo root): Rscript src/04-figure/figura_remesas.R
+out <- 'results/04-figure'; dir.create(out, recursive = TRUE, showWarnings = FALSE)
+rec <- read.csv('results/01-estimate/conciliacion_mensual.csv', stringsAsFactors = FALSE)
+sh <- read.csv('results/01-estimate/participaciones_y_crecimientos.csv', stringsAsFactors = FALSE)
 stopifnot(all(rec$unidad == 'miles_USD'), nrow(rec) == 221L)
 x <- as.Date(rec$fecha)
 get <- function(o) { z <- sh[sh$origen == o, ]; stopifnot(identical(z$fecha, rec$fecha)); 100 * z$participacion }
