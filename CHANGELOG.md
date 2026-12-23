@@ -2,6 +2,24 @@
 
 All numbers cited in `README.md` are copied from the output files named next to them. The status of the repository remains **preliminary**.
 
+## v1.2.0 (2026-12-23)
+
+Shorter slides and more precise wording in the Research Brief. No estimate, table value, figure or input changed.
+
+- Slides: a shorter version (8 main slides and 5 in the appendix, plus a divider) replaces the previous one. The motivation slide and the former closing slide are gone (the conclusion now closes the talk), the table of shares appears only in the appendix, and the full table of forecast errors is now there too. The longer version remains in the Git history (v1.1.4).
+- Research Brief, wording corrected in eight points:
+  - it documents "what the published table contains and where its level jumps" (before, "how the series is built and where it breaks"), because the compiler's methodology was not reviewed;
+  - Spain is "the main recorded origin" (before, "throughout"), because Argentina leads in 7 of the 221 months;
+  - the rolling window is of at most 84 months, and the first 13 forecasts use fewer (before, "84 months"); the slides say "at most 84 months" too;
+  - with the expanding window the two forecasts are usually close, with some larger gaps, mostly in 2015 (before, "stay close throughout");
+  - the autoregressions have a lower RMSE than the naive benchmarks over the 137 months together, but not in 2015-2019;
+  - whether the forecasts could have been made in real time "was not assessed" (before, they could not have been), because the dates on which each value was published were not checked; the slides say the same, and `docs/SPEC.md` now says "not a real-time exercise" (before, "not a forecast available at the time");
+  - the small rise for Argentina in 2011 is limited to the two half-years compared, because its figures in late 2010 are uneven; the slides say the same;
+  - it cites this version of the repository (before, 1.1.1).
+- `paper/style/pub.mplstyle` goes back to the font the published figures were drawn with (v1.1.4 had changed the file without redrawing them), so `paper/build.sh` reproduces the shipped figures; the rest of `paper/style/` stays at style 1.1. Both PDFs were rebuilt.
+- README: version and date, and which fixed settings are typed in the text of the brief, and that `make_numbers.py` checks the main statements in words, not all of them.
+- `CITATION.cff`: version 1.2.0.
+
 ## v1.1.4 (2026-12-20)
 
 Layout, packaging and documentation only. No estimate, result or number changed, and the PDFs were not rebuilt: the Research Brief still cites version 1.1.1 of this repository in its references.

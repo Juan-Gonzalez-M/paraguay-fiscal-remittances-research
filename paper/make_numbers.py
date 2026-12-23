@@ -2,11 +2,11 @@
 """Write paper/numbers.tex (LaTeX macros) from the published CSVs of this repository.
 
 Usage: python3 paper/make_numbers.py
-Every reported number in paper/note.tex and slides/slides.tex is a macro defined here (table bodies included).
-Inputs: results/01-estimate/conciliacion_mensual.csv, resumen_origenes.csv, pesos_fijos.csv, descripcion_salto_2011.csv,
-evaluacion_pareada.csv and results/03-loss-uncertainty/incertidumbre_perdida_espana.csv.
+Every estimate reported in paper/note.tex and slides/slides.tex is a macro defined here (table bodies included).
+Inputs: results/01-estimate/conciliacion_mensual.csv, resumen_origenes.csv, pesos_fijos.csv,
+evaluacion_pareada.csv, results/02-break-2011/descripcion_salto_2011.csv and results/03-loss-uncertainty/incertidumbre_perdida_espana.csv.
 Nothing is estimated here: the script looks values up, counts rows and rounds. It fails if a looked-up row is
-missing or not unique, or if a published value contradicts a statement the research brief makes in words.
+missing or not unique, or if a published value contradicts one of the main statements the brief makes in words.
 Standard library only.
 """
 import csv
