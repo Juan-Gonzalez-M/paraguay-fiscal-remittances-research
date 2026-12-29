@@ -1,13 +1,10 @@
-# Family remittances to Paraguay: a measurement and replication research brief on BCP Table 58
+# Family Remittances to Paraguay by Country of Origin: Measuring a Monthly Central Bank Series
 
-Part of a research programme on remittances and public finances; this version covers remittances only.
-
-**Preliminary Research Brief: preliminary and exploratory research in progress.** Results are measurement exercises and descriptive statistics. They can change, and they are not an official statistic of any institution. Version 1.2.0 (23 December 2026); what changed is in [`CHANGELOG.md`](CHANGELOG.md).
+**Preliminary and exploratory research in progress.** Results are measurement exercises and descriptive statistics, can change, and are not an official statistic of any institution.
 
 The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.
 
 ## Main finding
-The brief itself is [`paper/note.pdf`](paper/note.pdf) (8 pages), with short slides in [`slides/slides.pdf`](slides/slides.pdf).
 
 - Within Table 58, Spain is the main origin as the table records it: it leads in 214 of the 221 months; mean monthly share 51.5 % of the recorded total, 2008-01 to 2026-05 (51.6 % of the cumulative total; `results/01-estimate/resumen_origenes.csv`). The operational definition of origin in the table (how a transfer is assigned to a country, which channels are covered, how countries are reassigned retrospectively) was not verified against the BCP methodological note.
 - The 14 origin columns add up to the published total in all 221 months.
@@ -19,6 +16,13 @@ The brief itself is [`paper/note.pdf`](paper/note.pdf) (8 pages), with short sli
 Figure built by `src/04-figure/figura_remesas.R` from `results/01-estimate/conciliacion_mensual.csv` and `results/01-estimate/participaciones_y_crecimientos.csv`.
 
 ## What it does
+
+Part of a research programme on remittances and public finances; this version covers remittances only.
+
+Version 1.2.0 (23 December 2026); what changed is in [`CHANGELOG.md`](CHANGELOG.md).
+
+The brief itself is [`paper/note.pdf`](paper/note.pdf) (8 pages), with short slides in [`slides/slides.pdf`](slides/slides.pdf).
+
 This is a **measurement and replication research brief on family remittances** recorded by the BCP. It rebuilds a set of measurement checks on Table 58 of the BCP statistical annex and one exploratory forecast. The public-finance questions of the research programme are a research agenda, described at the end but not reproduced in this version.
 
 ### Remittances (reproducible)
@@ -67,6 +71,13 @@ In this sample and with these variables, adding the FRED predictors did not lowe
 No code, inputs or outputs of these pieces are included, and no figures from them are reported.
 
 ## Reproduce
+
+```sh
+sh run_all.sh          # rebuild + verification
+sh run_all.sh --check  # verification only
+bash paper/build.sh    # note.pdf and slides.pdf
+```
+
 Requirements: Python 3 (standard library only; tested with 3.9.6) and R (base R only, including the `png` device; tested with 4.5.1). If `latexmk` is on the path, `run_all.sh` also rebuilds the brief, which needs matplotlib and a TeX distribution with Beamer (see Research brief and slides below); without `latexmk` that step is skipped.
 
 `sh run_all.sh` fetches the two FRED series if they are missing, rebuilds `results/01-estimate/`, `results/02-break-2011/`, `results/03-loss-uncertainty/incertidumbre_perdida_espana.csv`, `results/04-figure/remittances_total_and_origin_shares.png` and the research brief from `data/raw/`, then runs the tests (15). Two outputs can be kept as shipped instead of rebuilt, and the script says so when that happens: the parity table (regenerated only when `PARITY_REFERENCE` points to the reference extract, which is not shipped, and the FRED copies are present; if that step fails for any reason the script continues with the shipped table) and the brief PDFs (when `latexmk` is not available). `sh run_all.sh --check` runs the tests and then `src/common/seal.py --check` (no module manifest may be superseded, modified or missing).
@@ -79,9 +90,11 @@ Requirements: Python 3 (standard library only; tested with 3.9.6) and R (base R 
 `bash paper/build.sh` rebuilds `paper/numbers.tex`, the figures, `paper/note.pdf` and `slides/slides.pdf` from the published CSVs in `results/<module>/`; nothing is estimated there and no estimate in the brief or the slides is typed by hand (a few fixed settings are, such as the minimum of 60 training months and the 13 first forecasts whose rolling window is shorter than 84 months). `make_numbers.py` stops if a published value contradicts one of the main statements the brief makes in words. Needs Python 3 with matplotlib, `latexmk` and a TeX distribution with Beamer; `run_all.sh` calls it when `latexmk` is available.
 
 ## Data
+
 Only public series are used. Origins, SHA-256 values, licence, attribution and the status of each URL are in [`DATA_SOURCES.md`](DATA_SOURCES.md) and [`config/sources.csv`](config/sources.csv). The BCP extract is distributed with the repository under the BCP open-data licence (see Citation and licence); the FRED series are not. The BCP URL of the annex is declared there as pending: the BCP site refused automated access, so it has not been confirmed. The BCP annex and the FRED series are revised in place, so a fresh download need not reproduce the shipped files.
 
 ## Repository structure
+
 - `config/`: `sources.csv` (SHA-256, publisher and URL status of every input) and `parity_tolerances.md` (tolerances and robustness parameters, fixed before running, except the tolerance of the optional xlsx check, set after the first comparison as the file says).
 - `data/raw/`: input series (copies of public series; see below), plus the FRED copies (gitignored). The optional annex xlsx lives outside the repository, in `$FISCAL_DATA_DIR` (default `~/Data/paraguay-fiscal-remittances-research/`).
 - `docs/SPEC.md`: specification.
@@ -90,6 +103,7 @@ Only public series are used. Origins, SHA-256 values, licence, attribution and t
 - `paper/`: the research brief (`note.tex`, `note.pdf`), `make_numbers.py` (writes `numbers.tex` from the published CSVs), `make_figures.py` (figures in `paper/figures/`) and `build.sh`. `slides/`: the slides (`slides.tex`, `slides.pdf`), which use the same numbers and figures.
 
 ## Citation and licence
+
 The MIT licence (`LICENSE`) covers the code and the author's own text. It does not relicense the sources. The BCP extract in `data/raw/` (`series_mensual_cuadro58.csv`, Table 58 of the statistical annex), and the results derived from it, are distributed under the BCP's licence «Licencia de Uso de la Información y los Datos Abiertos Públicos propiedad del Estado Paraguayo» (<https://www.bcp.gov.py/es/web/institucional/w/licencia-de-uso-de-la-informaci%C3%B3n-p%C3%BAblica>), which permits use, transformation and redistribution with attribution (see `DATA_SOURCES.md`). Attribution: Banco Central del Paraguay, *Anexo Estadístico del Informe Económico*, Table 58 (*Remesas familiares*), release file dated 13 August 2026, extract compiled by the author. The two FRED series (OECD and Federal Reserve Board data, via FRED, Federal Reserve Bank of St. Louis) are downloaded when the code runs and are not redistributed. Cite with `CITATION.cff`.
 
 *This repository is not an official publication or statistic of the Central Bank of Paraguay, of the Paraguayan State or of any other institution, and is not sponsored or endorsed by any of them; it is independent research using public data.*
