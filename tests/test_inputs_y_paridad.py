@@ -37,12 +37,12 @@ class Inputs(unittest.TestCase):
         self.assertLessEqual({p.name for p in (ROOT / "data/raw").glob("FRED_*")}, {"FRED_DEXUSEU_M_avg.csv", "FRED_LRHUTTTTESM156S.csv"})
 
     def test_xlsx_si_esta(self):
-        import os
-        heavy = Path(os.environ.get("FISCAL_DATA_DIR", "~/Data/paraguay-fiscal-remittances-research")).expanduser()
+        sys.path.insert(0, str(ROOT / "src" / "common"))
+        import data_root
+        heavy = data_root.external()
         cand = list(heavy.glob("*.xlsx")) or list((ROOT / "data/raw").glob("*.xlsx"))
         if not cand:
-            self.skipTest("xlsx not in $FISCAL_DATA_DIR (default ~/Data/paraguay-fiscal-remittances-research/) nor data/raw/; sheet-level check not run")
-        sys.path.insert(0, str(ROOT / "src" / "common"))
+            self.skipTest("xlsx not in $FISCAL_DATA_DIR (default data/external/) nor data/raw/; sheet-level check not run: download the annex (address in DATA_SOURCES.md) and put it there")
         import cuadro58_xlsx
         d, n = cuadro58_xlsx.main(str(cand[0]), str(ROOT / "data/raw/series_mensual_cuadro58.csv"))
         self.assertEqual(n, 3315); self.assertLessEqual(d, 1e-9)

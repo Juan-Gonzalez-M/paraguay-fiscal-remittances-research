@@ -7,7 +7,7 @@
 # The two FRED series are not redistributed: src/common/download_fred.py fetches them, or verifies a local copy (same SHA-256).
 # Without them, everything that does not depend on FRED is still rebuilt and tested; the Spain forecast outputs are kept
 # as shipped and the script ends with exit status 2 (partial verification).
-# Optional: if the Anexo xlsx (SHA 25818cb7...) is in $FISCAL_DATA_DIR (default ~/Data/paraguay-fiscal-remittances-research/) or data/raw/,
+# Optional: if the Anexo xlsx (SHA 25818cb7...) is in $FISCAL_DATA_DIR (default data/external/) or data/raw/,
 # tests also compare sheet CUADRO 58 with the extract.
 # After a full rebuild with all tests passing, src/common/seal.py writes results/<module>/manifest.json; --check runs
 # `seal.py --check` after the tests and fails (exit 1) if a module is superseded, modified or missing.
